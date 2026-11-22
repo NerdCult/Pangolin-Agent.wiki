@@ -70,7 +70,7 @@ No module-level `run` is required when `make_session_aware_run` exists. Pangolin
 
 `set_session` must have run first. Calling `make_session_aware_run` without a session is a bug in `load` order, not in the tool.
 
-The basic built-in tools (browse the web, read files) can be copied to a new directory using the code below. Default copies to the current working directory/tools/ or you can pass in a target directory.Optional use copy_built_in_power_tools to get create_tool, write_file, delete_file, and run_sh, these tools should be reviewed and understood before giving your agent access.
+The basic built-in tools (browse the web, read files, load/unload/create skills) can be copied to a new directory using the code below. Default copies to the current working directory/tools/ or you can pass in a target directory. Optionally use copy_built_in_power_tools to get create_tool, write_file, delete_file, and run_sh, these tools should be reviewed and understood before giving your agent access, and possibly paired with a Guardrail.
 **Review tools before using.**
 
 ```python
