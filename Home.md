@@ -1,6 +1,6 @@
 Most open source agent tools sit at one of two extremes. The small ones hardcode the API into the loop. The message format, the tool schema, and the provider client are baked into the core, so a different API, or a different way of storing a turn, means editing the system itself. The large ones hide that same loop under layers of abstraction. The code is hard to read, and customizing one piece means learning the whole stack.
 
-Pangolin stays in the middle, and it is still in beta (`0.1.0b1`). The runtime is small and fixed. Each replaceable piece speaks a Protocol, and the edges between pieces are shared data types. Memory, skills, tools, guardrails, or the API client can be swapped without rewriting the rest, and without a framework you have to reverse engineer first.
+Pangolin stays in the middle, and it is still in beta (`0.1.0b1`). The runtime is small and fixed. Each replaceable piece speaks a Protocol, and the edges between pieces are shared data types. Memory, skills, tools, guardrails, or the API client can be swapped without rewriting the rest, and without a framework you have to reverse engineer first. There is even a `Smoke Test Client` that you can use to test non-API components you develop without using up your tokens on failed turns.
 
 `PangolinRuntime` runs the turn. `PangolinComposer` turns provider streams into messages. It is not recommended to change these but you can if you want.
 
