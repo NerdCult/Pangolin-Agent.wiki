@@ -1,6 +1,6 @@
 # Toolbox
 
-A normal tool file dropped into a PangolinToolbox folder is application wiring, not this skill. This skill is for a new Toolbox class, or a tool that needs the runtime.
+A normal tool file dropped into a PangolinToolbox folder is application wiring. This doc is for a new Toolbox class, or a tool that needs the runtime.
 
 Reference: `BasicToolbox` (Toolbox), `PangolinToolbox` (ToolboxAdvanced).
 
@@ -11,6 +11,7 @@ def load(self) -> None: ...
 def schemas(self) -> list[dict]: ...
 def handle_tool_calls(self, calls: list[ToolCall]) -> Iterator[ToolCallResult]: ...
 ```
+PangolinRuntime handles sync or async implementations of handle_tool_calls and schems().
 
 The runtime calls `load()` once, from `PangolinRuntime.__init__`, before the first turn. It calls `schemas()` every turn. It calls `handle_tool_calls` only when the assistant message had tool calls.
 
@@ -70,11 +71,11 @@ No module-level `run` is required when `make_session_aware_run` exists. Pangolin
 
 `set_session` must have run first. Calling `make_session_aware_run` without a session is a bug in `load` order, not in the tool.
 
-The basic built-in tools (browse the web, read files, update chat name and description, load/unload/create skills) can be copied to a new directory using the code below. Default copies to the current working directory/tools/ or you can pass in a target directory. Optionally use copy_built_in_power_tools to get create_tool, write_file, delete_file, and run_sh, these tools should be reviewed and understood before giving your agent access, and possibly paired with a Guardrail.
+The built-in tools can be copied to a new directory using the code below. Default copies to the current working directory/tools/ or you can pass in a target directory. You can also use `copy_built_in_power_tools` to get the files for `create_tool`,`delete_file`, `write_file`, and `run_sh`, which should be reviewed and understood before giving access to an agent, it is recommended to use an implementation of Guardrail along with these tools.
 **Review tools before using.**
 
 ```python
-from pangolin.utils import copy_built_in_tools
+from pangolin_agent.utils import copy_built_in_tools
 
 copy_built_in_tools()
 ```
@@ -84,8 +85,8 @@ copy_built_in_tools()
 ```python
 import json
 from typing import Iterator
-from pangolin.core.interfaces import Toolbox
-from pangolin.messages import ToolCall, ToolCallResult
+from pangolin_agent.core.interfaces import Toolbox
+from pangolin_agent.messages import ToolCall, ToolCallResult
 
 class StaticToolbox(Toolbox):
     def __init__(self):
