@@ -2,7 +2,7 @@
 
 The runtime calls `skills()` once per turn and concatenates the string onto the system prompt. It never calls `load_skill`, `unload_skill`, `create_skill`, or `reload_skills`. Those are for tools or the host app.
 
-Reference: `SimpleSkillManager` (base protocol), `AdvancedSkillManager` (SkillMaker). Built-in skill files are demos. Do not treat them as the format spec if they disagree with the parser below.
+Reference: `SimpleSkillManager` (base protocol), `AdvancedSkillManager` (SkillMaker). Built-in skill files are focused on how to use and develop for this library. Do not treat them as the format spec if they disagree with the parser below.
 
 ## Base protocol
 
@@ -46,7 +46,7 @@ SimpleSkillManager does not parse front matter. It concatenates the raw file. A 
 
 ## Session-aware tool contract
 
-The toolbox skill owns the tool file. From this side, the tool receives the runtime and calls:
+The toolbox owns the tool files. From this side, the tool receives the runtime and calls:
 
 ```python
 session.skill_manager.load_skill(skill_name)
@@ -61,14 +61,14 @@ Raise `KeyError` on an unknown name. The tool turns that into a string the model
 The built-in skills can be copied to a new directory using the code below. Default copies to the current working directory/skills/ or you can pass in a target directory. Built-in skills are primarily focused on Pangolin development and use.
 
 ```python
-from pangolin.utils import copy_built_in_skills
+from pangolin_agent.utils import copy_built_in_skills
 
 copy_built_in_skills()
 ```
 ## Skeleton
 
 ```python
-from pangolin.core.interfaces import SkillManager
+from pangolin_agent.core.interfaces import SkillManager
 
 class StaticSkills(SkillManager):
     def __init__(self, text: str):
