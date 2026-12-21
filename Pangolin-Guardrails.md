@@ -1,6 +1,6 @@
 # Guardrail
 
-Optional. If the app does not pass one, nothing is checked. DefaultGuardrail is the reference for "block these tool names." It is not installed by the factories.
+Optional. If the app does not pass one, nothing is checked. AutoRejectToolGuardrail is the reference for "block these tool names." It is not installed by the factories.
 
 
 ```python
@@ -32,15 +32,20 @@ Display deltas (`thinking`, `replying`) are not guardrail events. You see the fi
 
 `inject_chat_records` is never read. Set it and nothing happens. Planned for future possible use cases.
 
-Blocked tool calls still need a tool-role record or the next API call breaks. The runtime does that for ids in `rejected_tool_call_ids`, using `reason` as the text. Do not also delete those calls from `chat_record.tool_calls` unless you want the model to forget it asked. DefaultGuardrail leaves the calls on the record and lists the ids. PangolinRuntime does not send the rejected tool calls to the toolbox but just inserts the reject 'reason' as the result.
+Blocked tool calls still need a tool-role record or the next API call breaks. The runtime does that for ids in `rejected_tool_call_ids`, using `reason` as the text. Do not also delete those calls from `chat_record.tool_calls` unless you want the model to forget it asked. AutoRejectToolGuardrail leaves the calls on the record and lists the ids. PangolinRuntime does not send the rejected tool calls to the toolbox but just inserts the reject 'reason' as the result.
 
 `reason` on a `modify` of assistant output should be model-readable. It becomes the tool result. "tool blocked by the current runtime guardrail policy" is the built-in text.
 
-## DefaultGuardrail behavior
+## AutoRejectToolGuardrail behavior
 
-`DefaultGuardrail(blocked_tools=None)` default blocks `create_tool`,`delete_file`, `write_file`, and `run_sh`. Approves `user_input` and `tool_call_result`. On `assistant_output`, if any tool name is blocked, returns `modify` with those ids. If none are blocked, `approve`. Any other event type is `deny`.
+`AutoRejectToolGuardrail (blocked_tools=None)` default blocks `create_tool`,`delete_file`, `write_file`, and `run_sh`. Approves `user_input` and `tool_call_result`. On `assistant_output`, if any tool name is blocked, returns `modify` with those ids. If none are blocked, `approve`. Any other event type is `deny`.
 
 Matching is exact on `ToolCall.name`, not on arguments. A blocked tool with a different name string will run.
+
+## ConfirmToolGuardrail behavior
+
+`ConfirmToolGuardrail(tool_to_confirm=[])` default checks `create_tool`,`delete_file`, `write_file`, and `run_sh`. Approves `user_input` and `tool_call_result`. requires using `def set_event_handler(self, handler: callable[[GuardrailEvent, callable, callable]])` to set a handler to process the confirmation request.
+
 
 ## Skeleton
 
